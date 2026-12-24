@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anton Rymarev portfolio</title>
+<meta name="description" content="Learning tools and staff training by Anton Rymarev: a vocabulary trainer you can try, native apps, an AI literacy course and a prompt method.">
+<link rel="canonical" href="https://anton-rymarev.github.io/">
+<meta property="og:url" content="https://anton-rymarev.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anton Rymarev portfolio">
+<meta property="og:description" content="Learning tools and staff training by Anton Rymarev: a vocabulary trainer you can try, native apps, an AI literacy course and a prompt method.">
+<meta property="og:image" content="https://anton-rymarev.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anton Rymarev’s portfolio with a vocabulary trainer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234fb3e8'/%3E%3Cpath d='M9 24 16 8l7 16M12 18h8' fill='none' stroke='%230b1a2c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--soft:light-dark(#4a5b70,#a9bace);--sky:light-dark(#4fb3e8,#14507a);--on:light-dark(#0b1a2c,#fff);--line:light-dark(#cfdbe6,#2a3d55);--hot:light-dark(#b84a00,#ff9a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.sky{background:var(--sky);color:var(--on)}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+p{margin:12px 0 0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.hero{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center}
+iframe{display:block;width:100%;height:640px;border:0;border-radius:14px;background:#fff}
+.two{display:grid;gap:clamp(20px,4vw,56px);grid-template-columns:repeat(2,minmax(0,1fr))}
+ul{margin:14px 0 0;padding-left:20px}li+li{margin-top:6px}
+ol{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ol li{margin:0;border-top:4px solid var(--hot);padding-top:12px}ol p{color:var(--soft);font-size:15px;margin-top:6px}
+dl{margin:0;display:grid;gap:0}dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+dt{font-weight:600;color:var(--hot)}dd{margin:0}
+.note{font-size:14px}
+@media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style></head><body>
+<header class="band sky"><div class="in hero"><div>
+<h1>Anton Rymarev</h1>
+<p>I train staff to use AI at work, and I build learning tools myself. I live in Abu Dhabi.</p>
+<p>This is a vocabulary trainer I made. Try a round: you recognise the phrase, fill the gap, build it from words, then type it from memory.</p>
+<p class="note">Demo set for Russian-speaking learners. The full version syncs weak words through a Google Apps Script backend.</p>
+<p><a href="mailto:anton.rymarev@gmail.com">anton.rymarev@gmail.com</a><br><a href="https://www.linkedin.com/in/anton-rymarev-72a8a818">LinkedIn profile</a></p>
+</div><iframe src="trainer.html" title="Vocabulary trainer demo"></iframe></div></header>
+<main>
+<section class="band"><div class="in two"><div><h2>An AI literacy course for teachers</h2><p>I ran a course on AI and AI literacy for teachers and built the web platform for it. Teachers learn to use AI at work and get their tasks assessed. AI suggests the marks, and a person approves them.</p><p>The platform runs in Google Workspace on Apps Script and Google Sheets.</p></div>
+<dl><div><dt>Test</dt><dd>Closed questions, answered without AI.</dd></div><div><dt>Practice</dt><dd>A work task done with an AI tool, such as removing personal data from a letter.</dd></div><div><dt>AI draft</dt><dd>The assistant marks the task against a four-level rubric and drafts feedback.</dd></div><div><dt>Human check</dt><dd>A reviewer sees the draft and can change it. Work that exposes personal data always goes to manual review.</dd></div><div><dt>Certificate</dt><dd>A PDF is issued after the result is approved.</dd></div></dl></div></section>
+<section class="band" style="padding-top:0"><div class="in two"><div><h2>A lesson observation platform</h2><p>When two people observe a lesson, their notes have to become one record. I built a web app in Google Workspace that takes them from first notes to a signed PDF.</p><p>It has more than 35 automated tests and a step-by-step guide for users.</p></div>
+<dl><div><dt>Notes</dt><dd>Each observer writes alone and cannot see the other’s notes until both are sent.</dd></div><div><dt>One record</dt><dd>Ratings appear side by side with differences marked, and both observers edit the same text.</dd></div><div><dt>Sign-off</dt><dd>Any later edit removes both signatures.</dd></div><div><dt>Teacher</dt><dd>The teacher gets a PDF, can comment on it and confirms reading it.</dd></div><div><dt>Data</dt><dd>Every rating goes into one table, ready for reports.</dd></div></dl></div></section>
+<section class="band" style="padding-top:0"><div class="in two"><div>
+<h2>Folio, a learning tracker for macOS and iOS</h2>
+<p>People who study on their own often keep their plan in a spreadsheet, their notes in one app and their time in another. Folio puts these in one place. I built it as a native app in Swift, SwiftUI and SwiftData.</p></div>
+<ul><li>Three rings show courses finished, hours spent and pace against the target date.</li><li>A focus timer runs for 25, 50 or 90 minutes and keeps its state when you are offline.</li><li>You can ask an AI tool for a study plan as JSON and import it into the app.</li><li>The interface works in English and Russian, and the app has automated unit tests.</li></ul></div></section>
+<section class="band" style="padding-top:0"><div class="in two"><div><h2>Datum, a Mac app for private tutors</h2><p>I teach private students, and my lessons and payments were spread over a calendar and a spreadsheet. Datum shows them in one window. It is written in Swift and SwiftUI, with Google Sheets and Calendar behind it.</p></div>
+<ul><li>The calendar shows which lessons are paid for and who needs to pay soon.</li><li>Changes made offline wait in a queue and are sent once, without duplicates.</li><li>A demo mode with invented students lets me show the app safely.</li><li>The app has 66 automated tests and works in English and Russian.</li></ul></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>From lesson data to a finished Miro board</h2>
+<p>Laying out lesson cards by hand is slow, so I wrote a pipeline that does it.</p>
+<ol><li><h3>Lesson data</h3><p>Texts, vocabulary and tasks go into one JSON file.</p></li><li><h3>Card template</h3><p>One HTML and CSS template keeps every card consistent.</p></li><li><h3>Python script</h3><p>It fills the template and renders the cards.</p></li><li><h3>Miro API</h3><p>A second script places the cards on the board in the right zones.</p></li></ol></div></section>
+<section class="band" style="padding-top:0"><div class="in two"><div><h2>Smaller tools</h2><p>I build with AI coding assistants. I decide what the tool should do, set the rules and test the result.</p></div>
+<dl><div><dt>IELTS lessons</dt><dd>Interactive lessons for my private students. I see their first answers in a separate teacher view.</dd></div><div><dt>Speaking exams</dt><dd>An offline web app with timers, audio recording and score sheets for the examiners.</dd></div><div><dt>Cover planning</dt><dd>A spreadsheet tool that suggests a substitute teacher by set rules, including lunch breaks and workload.</dd></div><div><dt>News digest</dt><dd>A Telegram bot that picks AI and education news. Links come only from the source feeds.</dd></div><div><dt>Paper tests</dt><dd>I ran the IBT, a benchmark test, on paper answer sheets. AI scanned the sheets and helped analyse the results, and people checked that they were correct.</dd></div><div><dt>Test marking</dt><dd>A web page that marks closed questions by a key and leaves open answers to the teacher. It can replace learners’ names with codes on import.</dd></div><div><dt>AI workbench</dt><dd>A Mac prototype where one AI assistant writes a draft and another reviews it.</dd></div></dl></div></section>
+<section class="band" style="padding-top:0"><div class="in two"><div><h2>Training teachers</h2><p>I ran the teacher training department at Englex, an online English school. From February to July 2023 about 40 teachers came to the groups I led. Each course had four live sessions.</p><p>Before that I spent seven years at London Express, where I hired and trained staff and managed the Cambridge exam centre. It had 834 exam candidates in 2017/2018.</p></div>
+<dl><div><dt>Session 1</dt><dd>Classroom management</dd></div><div><dt>Session 2</dt><dd>Teaching grammar and vocabulary</dd></div><div><dt>Session 3</dt><dd>Teaching reading and listening</dd></div><div><dt>Session 4</dt><dd>Lesson planning</dd></div><div><dt>After class</dt><dd>A short quiz, a practical task and individual feedback</dd></div></dl></div></section>
+<section class="band sky"><div class="in two"><div><h2>How I teach prompting</h2><p>Staff learn one structure and use it for their own tasks. Here it is applied to feedback on a learner’s paragraph, with no name included.</p></div>
+<dl><div><dt style="color:inherit">Role</dt><dd>A Cambridge B2 First writing examiner coaching a secondary learner.</dd></div><div><dt style="color:inherit">Task</dt><dd>Assess the paragraph on content, communication, organisation and language.</dd></div><div><dt style="color:inherit">Format</dt><dd>A four-row table: one strength, one priority to fix, one sentence rewritten as a model.</dd></div><div><dt style="color:inherit">Constraints</dt><dd>Under 150 words. Do not rewrite the whole paragraph.</dd></div></dl></div></section>
+<section class="band"><div class="in two"><div><h2>An AI policy template for schools</h2><p>A one-page sample I wrote for any school. It contains no data from a real one.</p></div>
+<dl><div><dt>Assessment</dt><dd>Which tasks ban AI, which allow it, and how learners say they used it.</dd></div><div><dt>Data</dt><dd>No names, grades or records in public AI tools. Leadership and IT keep a list of approved tools.</dd></div><div><dt>Training</dt><dd>Short practical workshops and prompt templates for each subject.</dd></div><div><dt>Rollout</dt><dd>A volunteer pilot in term 1, a shared prompt bank in term 2, a review in term 3.</dd></div></dl></div></section>
+</main>
+<script>
+// Fit the trainer frame to its content so it needs no scrollbar of its own.
+(function(){
+  var f=document.querySelector("iframe"),width=0,tallest=0;
+  function fit(){
+    try{
+      var app=f.contentDocument.querySelector(".app"),cs=f.contentWindow.getComputedStyle(f.contentDocument.body);
+      if(f.clientWidth!==width){width=f.clientWidth;tallest=0}
+      tallest=Math.max(tallest,640,Math.ceil(app.offsetHeight+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)));
+      f.style.height=tallest+"px";
+    }catch(e){}
+  }
+  function start(){
+    try{new ResizeObserver(fit).observe(f.contentDocument.querySelector(".app"))}catch(e){}
+    fit();
+  }
+  f.addEventListener("load",start);
+  if(f.contentDocument&&f.contentDocument.readyState==="complete"&&f.contentDocument.querySelector(".app"))start();
+  addEventListener("resize",fit);
+})();
+</script></body></html>
