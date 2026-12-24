@@ -15,60 +15,321 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234fb3e8'/%3E%3Cpath d='M9 24 16 8l7 16M12 18h8' fill='none' stroke='%230b1a2c' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--soft:light-dark(#4a5b70,#a9bace);--sky:light-dark(#4fb3e8,#14507a);--on:light-dark(#0b1a2c,#fff);--line:light-dark(#cfdbe6,#2a3d55);--hot:light-dark(#b84a00,#ff9a4d)}
+:root{color-scheme:light dark;
+--bg:light-dark(#eef4fa,#08111d);--ink:light-dark(#0b1a2c,#eef5fc);--soft:light-dark(#46586d,#a9bace);
+--line:light-dark(rgba(11,26,44,.13),rgba(255,255,255,.14));
+--sky:light-dark(#1f8fd0,#4fb3e8);--blue:light-dark(#2952cc,#7fa0ff);--mint:light-dark(#07806f,#35d3bb);--hot:light-dark(#b84a00,#ff9a4d);
+--sky-s:light-dark(#d5ebf9,#12344c);--mint-s:light-dark(#cdeee8,#0d3b38);--hot-s:light-dark(#ffe2cc,#4a2a12);
+--glass:light-dark(rgba(255,255,255,.62),rgba(27,42,62,.58));--glass2:light-dark(rgba(255,255,255,.86),rgba(48,68,94,.72));
+--rim:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.2));--edge:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.13));
+--shade:light-dark(rgba(20,50,90,.13),rgba(0,0,0,.45));--spring:cubic-bezier(.32,1.3,.48,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
-.sky{background:var(--sky);color:var(--on)}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
-p{margin:12px 0 0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
-.hero{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center}
-iframe{display:block;width:100%;height:640px;border:0;border-radius:14px;background:#fff}
-.two{display:grid;gap:clamp(20px,4vw,56px);grid-template-columns:repeat(2,minmax(0,1fr))}
-ul{margin:14px 0 0;padding-left:20px}li+li{margin-top:6px}
-ol{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
-ol li{margin:0;border-top:4px solid var(--hot);padding-top:12px}ol p{color:var(--soft);font-size:15px;margin-top:6px}
-dl{margin:0;display:grid;gap:0}dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-dt{font-weight:600;color:var(--hot)}dd{margin:0}
-.note{font-size:14px}
-@media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
-</style></head><body>
-<header class="band sky"><div class="in hero"><div>
-<h1>Anton Rymarev</h1>
-<p>I train staff to use AI at work, and I build learning tools myself. I live in Abu Dhabi.</p>
-<p>This is a vocabulary trainer I made. Try a round: you recognise the phrase, fill the gap, build it from words, then type it from memory.</p>
-<p class="note">Demo set for Russian-speaking learners. The full version syncs weak words through a Google Apps Script backend.</p>
-<p><a href="mailto:anton.rymarev@gmail.com">anton.rymarev@gmail.com</a><br><a href="https://www.linkedin.com/in/anton-rymarev-72a8a818">LinkedIn profile</a></p>
-</div><iframe src="trainer.html" title="Vocabulary trainer demo"></iframe></div></header>
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.mesh{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+radial-gradient(46% 44% at 6% 30%,light-dark(rgba(79,179,232,.34),rgba(31,120,180,.3)),transparent),
+radial-gradient(40% 40% at 96% 62%,light-dark(rgba(255,160,90,.26),rgba(190,90,30,.22)),transparent),
+radial-gradient(44% 40% at 40% 104%,light-dark(rgba(50,200,175,.26),rgba(20,130,120,.24)),transparent)}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.06;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4.2vw,50px)}h3{font-size:19px;letter-spacing:0}
+p{margin:14px 0 0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.in{width:min(1160px,100% - 40px);margin:auto}section{padding:clamp(44px,6vw,84px) 0}
+.two{display:grid;gap:clamp(28px,5vw,72px);grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.soft,.cap{color:var(--soft)}.cap{font-size:14px;margin-top:12px}
+ul{margin:18px 0 0;padding-left:20px}li+li{margin-top:7px}
+/* glass */
+.glass{background:var(--glass);border:1px solid var(--edge);box-shadow:0 18px 50px var(--shade),inset 0 1px 0 var(--rim);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.well{border-radius:32px;padding:clamp(18px,3vw,32px);position:relative}
+.well::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),light-dark(rgba(255,255,255,.75),rgba(255,255,255,.1)),transparent 70%);mix-blend-mode:light-dark(normal,screen)}
+.well>*{position:relative;z-index:1}@media(hover:hover){.well:hover::after{opacity:1}}
+.btn{border:1px solid var(--edge);background:var(--glass2);border-radius:99px;min-height:44px;padding:9px 20px;font-weight:600;box-shadow:0 4px 14px var(--shade),inset 0 1px 0 var(--rim);transition:transform .25s var(--spring)}
+.btn:active{transform:scale(.95)}.btn:disabled{opacity:.5;cursor:default}
+.btn.main{background:light-dark(#0b1a2c,#eef5fc);color:light-dark(#fff,#0b1a2c);border-color:transparent;box-shadow:0 6px 18px var(--shade)}
+/* nav */
+nav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:20;display:flex;gap:8px;max-width:calc(100% - 20px)}
+.bar{position:relative;display:flex;border-radius:99px;padding:5px}
+.bar a{position:relative;z-index:1;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;border-radius:99px;white-space:nowrap}
+.lens{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:99px;background:var(--glass2);border:1px solid var(--edge);box-shadow:0 4px 14px var(--shade),inset 0 1px 0 var(--rim);transition:transform .5s var(--spring),width .5s var(--spring)}
+.ic{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;padding:0}.ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:104px 0 64px;background:linear-gradient(135deg,light-dark(#8fd0f2,#0b2a44),light-dark(#e6f4fc,#0a1626) 55%,light-dark(#ffd3b0,#4a2510))}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}.hero .in{position:relative}
+h1{font-size:clamp(28px,3.4vw,46px);font-weight:600}
+.say{display:flex;flex-wrap:wrap;gap:clamp(6px,.8vw,12px);margin:clamp(20px,3vw,34px) 0 0;max-width:1080px;font:600 clamp(28px,5.7vw,76px)/1 Outfit,system-ui,sans-serif;letter-spacing:-.025em}
+.tile{display:block;padding:.2em .36em .27em;border-radius:.34em;background:light-dark(rgba(255,255,255,.66),rgba(255,255,255,.12));border:1px solid light-dark(rgba(255,255,255,.95),rgba(255,255,255,.24));box-shadow:0 12px 30px light-dark(rgba(20,60,110,.16),rgba(0,0,0,.35)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.35));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.tile.on{cursor:grabbing;z-index:3;position:relative}.tile.ai{background:light-dark(#0b1a2c,#eef5fc);color:light-dark(#fff,#0b1a2c);border-color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:clamp(24px,3vw,38px)}
+/* trainer */
+.try{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:start}
+.try>div:first-child{position:sticky;top:110px}
+.frame{border-radius:30px;padding:10px}iframe{display:block;width:100%;height:640px;border:0;border-radius:21px;background:#eef0f8;color-scheme:light}
+/* folio */
+.rings{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center}
+.rings svg{width:100%;transform:rotate(-90deg)}.rings circle{fill:none;stroke-width:19;stroke-linecap:round}
+.arc{stroke-dasharray:100 200;stroke-dashoffset:100;transition:stroke-dashoffset 1.3s cubic-bezier(.2,.9,.25,1)}
+.key{margin:0;display:grid;gap:14px}.key div{border-left:5px solid var(--c);border-radius:3px;padding-left:12px}.key dt{font-size:14px;color:var(--soft)}.key dd{margin:0;font:600 23px/1.2 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.focus{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.clock{font:600 38px/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:6px}.seg .btn{padding:9px 16px}
+/* datum */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-variant-numeric:tabular-nums}
+.cal span,.cal button{aspect-ratio:1;display:grid;place-items:center;border-radius:28%;font-size:15px;border:2px solid transparent;background:none;padding:0}
+.cal .wd{aspect-ratio:auto;font-size:13px;color:var(--soft)}.cal .d{color:var(--soft)}
+.cal button{font-weight:600;transition:background .3s,transform .35s var(--spring)}.cal button:active{transform:scale(.88)}
+.cal .paid{background:var(--mint);color:light-dark(#fff,#04211d)}.cal .due{border-color:var(--hot);background:var(--hot-s)}
+.cal .wait{animation:wait 1s ease-in-out infinite alternate}@keyframes wait{to{opacity:.45}}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:16px}.lg i{display:inline-block;width:14px;height:14px;border-radius:5px;margin-right:7px;vertical-align:-2px;border:2px solid var(--hot);background:var(--hot-s)}.lg .p{background:var(--mint);border-color:var(--mint)}
+.net{display:flex;align-items:center;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.sw{flex:none;width:58px;height:34px;border-radius:99px;border:0;padding:3px;background:var(--mint);transition:background .3s}.sw::before{content:"";display:block;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transform:translateX(24px);transition:transform .4s var(--spring)}
+.sw[aria-checked=false]{background:light-dark(#8a99aa,#4b5c70)}.sw[aria-checked=false]::before{transform:none}.net p{margin:0;font-size:15px}
+/* observation */
+.obs{width:100%;border-collapse:collapse;font-size:15px}.obs th{font-weight:600;text-align:left;padding:10px 6px}.obs thead th{font-size:14px;color:var(--soft)}.obs td{padding:8px 6px;border-top:1px solid var(--line);text-align:center}.obs tbody th{border-top:1px solid var(--line)}.obs thead th+th{text-align:center}
+.mk{vertical-align:middle;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--sky-s);font-weight:600;transition:transform .5s var(--spring),background .3s}
+.hid .mk.b,.hid .mk.a{color:transparent;background:repeating-linear-gradient(45deg,var(--sky-s) 0 5px,var(--line) 5px 7px);transform:rotateY(180deg)}.well:not(.hid) .diff .mk:not(.set){background:var(--hot-s);box-shadow:inset 0 0 0 2px var(--hot)}
+.set{border:2px dashed var(--soft);background:none;width:44px;height:44px}.set.ok{border:0;background:var(--blue);color:light-dark(#fff,#08111d)}.hid .set{opacity:.35}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.sig div{border-bottom:2px solid var(--line);font-size:14px;color:var(--soft)}.sig svg{display:block;width:100%;height:46px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.sig path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s,opacity .2s;opacity:0}.signed .sig path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1.1s ease-out}.signed .sig div+div path{transition-delay:.45s}
+.act{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px}.act p{margin:0;font-size:15px;flex:1 1 200px}
+/* course */
+.track{--n:0;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:40px}
+.rail{position:absolute!important;left:0;right:0;top:20px;height:6px;border-radius:9px;background:var(--line)}
+.rail::before{content:"";position:absolute;inset:0;border-radius:9px;transform-origin:0 50%;transform:scaleX(min(1,calc((var(--n) + .12)/5)));background:linear-gradient(90deg,var(--sky),var(--hot));transition:transform .8s cubic-bezier(.3,.9,.3,1)}
+.st{border:0;background:none;text-align:left;padding:0;display:block;align-self:start;position:relative;z-index:1}.st i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--bg);border:3px solid var(--line);font:600 18px Outfit,sans-serif;transition:background .35s,color .35s,border-color .35s,transform .5s var(--spring)}
+.st.done i{border-color:var(--sky);background:var(--sky-s)}.st.now i{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1c0d02);transform:scale(1.22)}
+.st b{display:block;font:600 20px Outfit,sans-serif;margin-top:18px}.st span{display:block;color:var(--soft);font-size:15px;margin-top:5px}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr) minmax(0,1.35fr);gap:clamp(16px,2.4vw,30px);align-items:stretch;margin-top:32px}
+.code{margin:0;border-radius:20px;padding:20px;background:#0b1a2c;color:#dcebf8;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.code span{display:block;border-radius:6px;padding:0 6px;margin:0 -6px;transition:background .3s}.code .lit{background:rgba(255,154,77,.35)}
+.card{align-self:center;border-radius:20px;background:light-dark(#fff,#1b2a3e);padding:18px;box-shadow:0 14px 34px var(--shade);display:grid;gap:10px}.card u,.mini u{display:block;height:9px;border-radius:5px;background:var(--c,var(--line));text-decoration:none;transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.card strong{font:600 21px Outfit,sans-serif}.card.empty u{transform:scaleX(.08)}.card.empty strong{opacity:.15}.card strong{transition:opacity .4s}
+.board{border-radius:20px;padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:radial-gradient(var(--line) 1.4px,transparent 1.5px) 0 0/18px 18px,light-dark(#f8fbfe,#101d2e)}
+.zone{border:2px dashed var(--line);border-radius:14px;min-height:92px;display:grid}.mini{border-radius:12px;background:light-dark(#fff,#1f3148);box-shadow:0 6px 16px var(--shade);padding:12px;display:grid;gap:7px;align-content:start;border-top:6px solid var(--c)}
+.mini u{height:6px;background:var(--line)}.js .board.wait .mini{visibility:hidden}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:20px;grid-template-columns:repeat(4,minmax(0,1fr))}.steps li{margin:0;padding-top:12px;border-top:4px solid var(--line);transition:border-color .4s}.steps li.lit{border-color:var(--hot)}.steps p{font-size:15px;margin-top:5px;color:var(--soft)}
+/* lists */
+dl.list{margin:0}dl.list div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line)}dl.list dt{font-weight:600;color:var(--hot)}dl.list dd{margin:0}
+/* people */
+.crowd{position:relative}.crowd canvas{display:block;width:100%;height:auto;aspect-ratio:1160/330;touch-action:pan-y}
+.big{font:700 clamp(74px,14vw,176px)/.85 Outfit,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stat{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin-bottom:26px}.stat p{margin:0;max-width:34ch}
+/* prompt */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.chips .btn[aria-pressed=true]{box-shadow:none;background:var(--blue);color:light-dark(#fff,#08111d);border-color:transparent}
+.sheet{min-height:330px;display:flex;flex-direction:column}.part{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.3,.9,.3,1),opacity .35s}.part.in1{grid-template-rows:1fr;opacity:1}.part>div{overflow:hidden}.part p{margin:0;padding:9px 0;font-size:18px;line-height:1.5}.part b{color:var(--blue)}
+.parts{margin-bottom:18px}.sheet .btn{margin-top:auto;align-self:flex-start}.none{color:var(--soft);margin:0}
+footer{padding:clamp(56px,9vw,120px) 0;background:linear-gradient(120deg,light-dark(#8fd0f2,#0f3a5a),light-dark(#d9effb,#0a1626) 60%,light-dark(#ffd3b0,#4a2510))}
+footer a.mail{font:600 clamp(24px,5.4vw,66px)/1.1 Outfit,sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration-thickness:3px}
+@media(max-width:860px){.two,.try{grid-template-columns:minmax(0,1fr)}.try>div:first-child{position:static}.track{grid-template-columns:minmax(0,1fr);gap:22px}.st{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:18px}.st b{margin-top:8px}.st span{grid-column:2}.rail{left:20px;right:auto;top:0;bottom:0;width:6px;height:auto}.rail::before{transform-origin:50% 0;transform:scaleY(min(1,calc((var(--n) + .2)/5)));background:linear-gradient(var(--sky),var(--hot))}.pipe{grid-template-columns:minmax(0,1fr)}.card{width:min(260px,100%);justify-self:center}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.crowd canvas{aspect-ratio:1/1}.sheet{min-height:390px}}
+@media(max-width:560px){.in{width:calc(100% - 32px)}nav{gap:5px}.bar a{padding:8px 9px;font-size:13px}.ic{width:44px;height:44px}.rings{grid-template-columns:minmax(0,1fr)}.rings svg{max-width:250px;margin:auto;display:block}.key{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.key dd{font-size:18px}.key div{padding-left:8px}.well{border-radius:26px}.frame{padding:5px;margin:0 -8px}dl.list div{grid-template-columns:minmax(0,1fr);gap:2px}.cal{gap:3px}}
+@media(max-width:360px){.bar a{padding:8px 6px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}}
+</style></head><body><div class="mesh"></div>
+<nav aria-label="Sections"><div class="bar glass"><span class="lens"></span><a href="#training">Training</a><a href="#prompts">Prompts</a><a href="#apps">Apps</a><a href="#try">Trainer</a></div>
+<button type="button" class="ic glass" id="motion" aria-label="Pause motion"></button><button type="button" class="ic glass" id="theme" aria-label="Change between light and dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></nav>
+<header class="hero"><canvas aria-hidden="true"></canvas><div class="in"><h1>Anton Rymarev</h1>
+<p class="vh">I train staff to use AI at work, and I build learning tools myself.</p>
+<div class="say" aria-hidden="true"><span class="tile">I</span><span class="tile">train</span><span class="tile">staff</span><span class="tile">to</span><span class="tile">use</span><span class="tile ai">AI</span><span class="tile">at</span><span class="tile">work,</span><span class="tile">and</span><span class="tile">I</span><span class="tile">build</span><span class="tile">learning</span><span class="tile">tools</span><span class="tile">myself.</span></div>
+<div class="row"><button type="button" class="btn" id="mix">Shuffle the words</button><span>I live in Abu Dhabi.</span><a href="mailto:anton.rymarev@gmail.com">anton.rymarev@gmail.com</a><a href="https://www.linkedin.com/in/anton-rymarev-72a8a818">LinkedIn profile</a></div></div></header>
 <main>
-<section class="band"><div class="in two"><div><h2>An AI literacy course for teachers</h2><p>I ran a course on AI and AI literacy for teachers and built the web platform for it. Teachers learn to use AI at work and get their tasks assessed. AI suggests the marks, and a person approves them.</p><p>The platform runs in Google Workspace on Apps Script and Google Sheets.</p></div>
-<dl><div><dt>Test</dt><dd>Closed questions, answered without AI.</dd></div><div><dt>Practice</dt><dd>A work task done with an AI tool, such as removing personal data from a letter.</dd></div><div><dt>AI draft</dt><dd>The assistant marks the task against a four-level rubric and drafts feedback.</dd></div><div><dt>Human check</dt><dd>A reviewer sees the draft and can change it. Work that exposes personal data always goes to manual review.</dd></div><div><dt>Certificate</dt><dd>A PDF is issued after the result is approved.</dd></div></dl></div></section>
-<section class="band" style="padding-top:0"><div class="in two"><div><h2>A lesson observation platform</h2><p>When two people observe a lesson, their notes have to become one record. I built a web app in Google Workspace that takes them from first notes to a signed PDF.</p><p>It has more than 35 automated tests and a step-by-step guide for users.</p></div>
-<dl><div><dt>Notes</dt><dd>Each observer writes alone and cannot see the other’s notes until both are sent.</dd></div><div><dt>One record</dt><dd>Ratings appear side by side with differences marked, and both observers edit the same text.</dd></div><div><dt>Sign-off</dt><dd>Any later edit removes both signatures.</dd></div><div><dt>Teacher</dt><dd>The teacher gets a PDF, can comment on it and confirms reading it.</dd></div><div><dt>Data</dt><dd>Every rating goes into one table, ready for reports.</dd></div></dl></div></section>
-<section class="band" style="padding-top:0"><div class="in two"><div>
-<h2>Folio, a learning tracker for macOS and iOS</h2>
-<p>People who study on their own often keep their plan in a spreadsheet, their notes in one app and their time in another. Folio puts these in one place. I built it as a native app in Swift, SwiftUI and SwiftData.</p></div>
-<ul><li>Three rings show courses finished, hours spent and pace against the target date.</li><li>A focus timer runs for 25, 50 or 90 minutes and keeps its state when you are offline.</li><li>You can ask an AI tool for a study plan as JSON and import it into the app.</li><li>The interface works in English and Russian, and the app has automated unit tests.</li></ul></div></section>
-<section class="band" style="padding-top:0"><div class="in two"><div><h2>Datum, a Mac app for private tutors</h2><p>I teach private students, and my lessons and payments were spread over a calendar and a spreadsheet. Datum shows them in one window. It is written in Swift and SwiftUI, with Google Sheets and Calendar behind it.</p></div>
-<ul><li>The calendar shows which lessons are paid for and who needs to pay soon.</li><li>Changes made offline wait in a queue and are sent once, without duplicates.</li><li>A demo mode with invented students lets me show the app safely.</li><li>The app has 66 automated tests and works in English and Russian.</li></ul></div></section>
-<section class="band" style="padding-top:0"><div class="in"><h2>From lesson data to a finished Miro board</h2>
-<p>Laying out lesson cards by hand is slow, so I wrote a pipeline that does it.</p>
-<ol><li><h3>Lesson data</h3><p>Texts, vocabulary and tasks go into one JSON file.</p></li><li><h3>Card template</h3><p>One HTML and CSS template keeps every card consistent.</p></li><li><h3>Python script</h3><p>It fills the template and renders the cards.</p></li><li><h3>Miro API</h3><p>A second script places the cards on the board in the right zones.</p></li></ol></div></section>
-<section class="band" style="padding-top:0"><div class="in two"><div><h2>Smaller tools</h2><p>I build with AI coding assistants. I decide what the tool should do, set the rules and test the result.</p></div>
-<dl><div><dt>IELTS lessons</dt><dd>Interactive lessons for my private students. I see their first answers in a separate teacher view.</dd></div><div><dt>Speaking exams</dt><dd>An offline web app with timers, audio recording and score sheets for the examiners.</dd></div><div><dt>Cover planning</dt><dd>A spreadsheet tool that suggests a substitute teacher by set rules, including lunch breaks and workload.</dd></div><div><dt>News digest</dt><dd>A Telegram bot that picks AI and education news. Links come only from the source feeds.</dd></div><div><dt>Paper tests</dt><dd>I ran the IBT, a benchmark test, on paper answer sheets. AI scanned the sheets and helped analyse the results, and people checked that they were correct.</dd></div><div><dt>Test marking</dt><dd>A web page that marks closed questions by a key and leaves open answers to the teacher. It can replace learners’ names with codes on import.</dd></div><div><dt>AI workbench</dt><dd>A Mac prototype where one AI assistant writes a draft and another reviews it.</dd></div></dl></div></section>
-<section class="band" style="padding-top:0"><div class="in two"><div><h2>Training teachers</h2><p>I ran the teacher training department at Englex, an online English school. From February to July 2023 about 40 teachers came to the groups I led. Each course had four live sessions.</p><p>Before that I spent seven years at London Express, where I hired and trained staff and managed the Cambridge exam centre. It had 834 exam candidates in 2017/2018.</p></div>
-<dl><div><dt>Session 1</dt><dd>Classroom management</dd></div><div><dt>Session 2</dt><dd>Teaching grammar and vocabulary</dd></div><div><dt>Session 3</dt><dd>Teaching reading and listening</dd></div><div><dt>Session 4</dt><dd>Lesson planning</dd></div><div><dt>After class</dt><dd>A short quiz, a practical task and individual feedback</dd></div></dl></div></section>
-<section class="band sky"><div class="in two"><div><h2>How I teach prompting</h2><p>Staff learn one structure and use it for their own tasks. Here it is applied to feedback on a learner’s paragraph, with no name included.</p></div>
-<dl><div><dt style="color:inherit">Role</dt><dd>A Cambridge B2 First writing examiner coaching a secondary learner.</dd></div><div><dt style="color:inherit">Task</dt><dd>Assess the paragraph on content, communication, organisation and language.</dd></div><div><dt style="color:inherit">Format</dt><dd>A four-row table: one strength, one priority to fix, one sentence rewritten as a model.</dd></div><div><dt style="color:inherit">Constraints</dt><dd>Under 150 words. Do not rewrite the whole paragraph.</dd></div></dl></div></section>
-<section class="band"><div class="in two"><div><h2>An AI policy template for schools</h2><p>A one-page sample I wrote for any school. It contains no data from a real one.</p></div>
-<dl><div><dt>Assessment</dt><dd>Which tasks ban AI, which allow it, and how learners say they used it.</dd></div><div><dt>Data</dt><dd>No names, grades or records in public AI tools. Leadership and IT keep a list of approved tools.</dd></div><div><dt>Training</dt><dd>Short practical workshops and prompt templates for each subject.</dd></div><div><dt>Rollout</dt><dd>A volunteer pilot in term 1, a shared prompt bank in term 2, a review in term 3.</dd></div></dl></div></section>
+<div id="training">
+<section><div class="in"><h2>An AI literacy course for teachers</h2><p>I ran a course on AI literacy for teachers and built the web platform for it. Teachers use AI on work tasks, and those tasks are marked. AI suggests the mark, but nothing counts until a person approves it.</p><div class="track" id="track"><span class="rail"></span><button type="button" class="st"><i>1</i><b>Test</b><span>Closed questions, answered without AI.</span></button><button type="button" class="st"><i>2</i><b>Practice</b><span>A work task done with an AI tool, such as removing personal data from a letter.</span></button><button type="button" class="st"><i>3</i><b>AI draft</b><span>The assistant marks the task against a four-level rubric and drafts feedback.</span></button><button type="button" class="st"><i>4</i><b>Human check</b><span>A reviewer sees the draft and can change it. Work that exposes personal data always goes to manual review.</span></button><button type="button" class="st"><i>5</i><b>Certificate</b><span>A PDF is issued after the result is approved.</span></button></div><p class="cap">The platform runs in Google Workspace on Apps Script and Google Sheets.</p></div></section>
+<section><div class="in two" style="align-items:start"><div><h2>An AI policy template for schools</h2><p>I wrote this one-page sample so that any school could start from it. Nothing in it comes from a real school.</p></div><dl class="list"><div><dt>Assessment</dt><dd>Which tasks ban AI, which allow it, and how learners say they used it.</dd></div><div><dt>Data</dt><dd>No names, grades or records in public AI tools. Leadership and IT keep a list of approved tools.</dd></div><div><dt>Training</dt><dd>Short practical workshops and prompt templates for each subject.</dd></div><div><dt>Rollout</dt><dd>A volunteer pilot in term 1, a shared prompt bank in term 2, a review in term 3.</dd></div></dl></div></section>
+</div>
+<div id="prompts">
+<section><div class="in two"><div><h2>How I teach prompting</h2><p>I teach staff one structure, and they use it for their own tasks. This example asks for feedback on a learner’s paragraph. Notice there’s no name in it.</p><div class="chips" role="group" aria-label="Parts of the prompt"><button type="button" class="btn" aria-pressed="true" aria-controls="p0">Role</button><button type="button" class="btn" aria-pressed="true" aria-controls="p1">Task</button><button type="button" class="btn" aria-pressed="true" aria-controls="p2">Format</button><button type="button" class="btn" aria-pressed="true" aria-controls="p3">Constraints</button></div><p class="cap">Take a part out and see what the prompt loses.</p></div><div class="well glass sheet"><p class="none" hidden>Add a part to build the prompt.</p><div class="parts"><div class="part in1" id="p0"><div><p><b>Role:</b> A Cambridge B2 First writing examiner coaching a secondary learner.</p></div></div><div class="part in1" id="p1"><div><p><b>Task:</b> Assess the paragraph on content, communication, organisation and language.</p></div></div><div class="part in1" id="p2"><div><p><b>Format:</b> A four-row table: one strength, one priority to fix, one sentence rewritten as a model.</p></div></div><div class="part in1" id="p3"><div><p><b>Constraints:</b> Under 150 words. Do not rewrite the whole paragraph.</p></div></div></div><button type="button" class="btn" id="copy">Copy the prompt</button></div></div></section>
+<section><div class="in"><h2 style="margin-bottom:34px">Training teachers</h2><div class="stat"><span class="big" id="num">834</span><p>exam candidates in 2017/2018 at the Cambridge exam centre I managed. One dot, one person.</p></div><div class="crowd"><canvas id="dots" role="img" aria-label="834 dots, one for each exam candidate"></canvas></div>
+<div class="two" style="align-items:start;margin-top:44px"><div><p style="margin-top:0">I ran the teacher training department at Englex, an online English school. About 40 teachers came to my groups between February and July 2023. Each course was four live sessions.</p><p>Before that I spent seven years at London Express, where I hired and trained staff and ran the Cambridge exam centre.</p></div><dl class="list"><div><dt>Session 1</dt><dd>Classroom management</dd></div><div><dt>Session 2</dt><dd>Teaching grammar and vocabulary</dd></div><div><dt>Session 3</dt><dd>Teaching reading and listening</dd></div><div><dt>Session 4</dt><dd>Lesson planning</dd></div><div><dt>After class</dt><dd>A short quiz, a practical task and individual feedback</dd></div></dl></div></div></section>
+</div>
+<div id="apps">
+<section><div class="in two"><div class="well glass hid" id="obs"><table class="obs"><caption class="vh">Sample observation record</caption><thead><tr><th>Lesson</th><th>First</th><th>Second</th><th>Agreed</th></tr></thead><tbody><tr><th scope="row">Aims</th><td><span class="mk a">4</span></td><td><span class="mk b">4</span></td><td><button type="button" class="mk set" data-v="4" data-n="Aims"></button></td></tr><tr><th scope="row">Pace</th><td><span class="mk a">3</span></td><td><span class="mk b">3</span></td><td><button type="button" class="mk set" data-v="3" data-n="Pace"></button></td></tr><tr class=diff><th scope="row">Questions</th><td><span class="mk a">2</span></td><td><span class="mk b">4</span></td><td><button type="button" class="mk set" data-v="" data-n="Questions"></button></td></tr><tr><th scope="row">Feedback</th><td><span class="mk a">3</span></td><td><span class="mk b">3</span></td><td><button type="button" class="mk set" data-v="3" data-n="Feedback"></button></td></tr></tbody></table>
+<div class="sig" aria-hidden="true"><div><svg viewBox="0 0 160 46" preserveAspectRatio="none"><path pathLength="1" d="M8 34C20 4 30 6 26 26S40 40 48 20s14 2 12 12 14 6 22-8 14 0 12 8 20 4 54-14"/></svg>First observer</div><div><svg viewBox="0 0 160 46" preserveAspectRatio="none"><path pathLength="1" d="M10 14c30-12 34 6 10 26 12-20 34-26 36-12s-14 16-8 4 22-16 26-4 10 8 18-4 12 6 20 2 18-10 36-8"/></svg>Second observer</div></div>
+<div class="act"><button type="button" class="btn main" id="obsb">Send both sets of notes</button><p role="status">The observers cannot see each other’s ratings yet.</p></div></div>
+<div><h2>A lesson observation platform</h2><p>Two people watch the same lesson and write two sets of notes. Then someone has to turn them into one record. I built a Google Workspace app for this, from the first notes to the signed PDF.</p><ul><li>Each observer writes alone. You can’t see the other person’s notes until you’ve both sent yours.</li><li>After that the ratings sit side by side with the differences marked, and you both edit the same text.</li><li>If anyone edits the record after signing, both signatures go.</li><li>The teacher gets the PDF, can comment on it, and confirms reading it.</li><li>All the ratings also go into one table for reports.</li></ul><p>It has more than 35 automated tests. There’s a step-by-step guide for users as well.</p></div></div></section>
+<section><div class="in two"><div class="well glass" id="folio"><div class="rings"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="96" stroke="var(--hot-s)"/><circle cx="110" cy="110" r="73" stroke="var(--sky-s)"/><circle cx="110" cy="110" r="50" stroke="var(--mint-s)"/><circle class="arc" pathLength="100" cx="110" cy="110" r="96" stroke="var(--hot)"/><circle class="arc" pathLength="100" cx="110" cy="110" r="73" stroke="var(--sky)"/><circle class="arc" pathLength="100" cx="110" cy="110" r="50" stroke="var(--mint)"/></svg>
+<dl class="key"><div style="--c:var(--hot)"><dt>Courses</dt><dd>5 of 8</dd></div><div style="--c:var(--sky)"><dt>Hours</dt><dd id="hrs">4.5 of 10</dd></div><div style="--c:var(--mint)"><dt>Pace</dt><dd>80%</dd></div></dl></div>
+<div class="focus"><span class="clock" id="clock">25:00</span><div class="seg" role="group" aria-label="Start a focus session"><button type="button" class="btn" data-m="25">25 min</button><button type="button" class="btn" data-m="50">50 min</button><button type="button" class="btn" data-m="90">90 min</button></div></div><p class="cap">Sample data. Start a session and watch the hours ring. Time runs fast here.</p></div>
+<div><h2>Folio, a learning tracker for macOS and iOS</h2><p>If you study on your own, your plan is probably in a spreadsheet and your notes are in some other app. Folio keeps them together and counts your hours too. It’s a native app, written in Swift, SwiftUI and SwiftData.</p><ul><li>The three rings are courses finished, hours spent, and pace against your target date.</li><li>The focus timer runs for 25, 50 or 90 minutes. It keeps its place if you go offline.</li><li>Ask any AI tool for a study plan as JSON, and the app will import it.</li><li>It works in English and Russian and has automated unit tests.</li></ul></div></div></section>
+<section><div class="in two"><div><h2>Datum, a Mac app for private tutors</h2><p>I teach private students. My lessons and payments were spread over a calendar and a spreadsheet, so I made one window for both. It’s written in Swift and SwiftUI, and Google Sheets and Calendar still do the work behind it.</p><ul><li>You can see which lessons are paid for and who needs to pay soon.</li><li>Change something offline and it waits in a queue. It’s sent once, so there are no duplicates.</li><li>There’s a demo mode with invented students, so I can show the app without showing anyone’s data.</li><li>66 automated tests so far. It also works in English and Russian.</li></ul></div>
+<div class="well glass" id="datum"><div class="cal"><span class="wd">Mo</span><span class="wd">Tu</span><span class="wd">We</span><span class="wd">Th</span><span class="wd">Fr</span><span class="wd">Sa</span><span class="wd">Su</span><span class="d">1</span><button type="button" class="paid" data-d="2"></button><span class="d">3</span><button type="button" class="paid" data-d="4"></button><span class="d">5</span><span class="d">6</span><span class="d">7</span><span class="d">8</span><button type="button" class="paid" data-d="9"></button><span class="d">10</span><button type="button" class="paid" data-d="11"></button><span class="d">12</span><button type="button" class="paid" data-d="13"></button><span class="d">14</span><span class="d">15</span><button type="button" class="paid" data-d="16"></button><span class="d">17</span><button type="button" class="due" data-d="18"></button><span class="d">19</span><span class="d">20</span><span class="d">21</span><span class="d">22</span><button type="button" class="due" data-d="23"></button><span class="d">24</span><button type="button" class="due" data-d="25"></button><span class="d">26</span><button type="button" class="due" data-d="27"></button><span class="d">28</span></div><div class="lg"><span><i class="p"></i>Paid</span><span><i></i>Payment due soon</span></div><div class="net"><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Online"></button><p role="status">Online. Tap a lesson to change its payment.</p></div><p class="cap">Sample data. Go offline, change a few lessons, then go back online.</p></div></div></section>
+<section><div class="in" id="miro"><h2>From lesson data to a finished Miro board</h2><p>Laying out lesson cards by hand takes ages, so I wrote two scripts that do it for me.</p>
+<div class="well glass pipe" aria-hidden="true"><pre class="code"><span>{</span><span>  "title": "At work",</span><span>  "text": "My first job",</span><span>  "words": ["deal with"],</span><span>  "task": "Fill the gap"</span><span>}</span></pre><div class="card"><strong>At work</strong><u style="--c:var(--sky)"></u><u style="width:82%"></u><u style="width:55%;--c:var(--hot)"></u><u style="width:90%"></u></div><div class="board"><div class="zone"><div class="mini" style="--c:var(--sky)"><u style="width:70%"></u><u></u><u style="width:46%"></u></div></div><div class="zone"><div class="mini" style="--c:var(--sky)"><u style="width:70%"></u><u></u><u style="width:46%"></u></div></div><div class="zone"><div class="mini" style="--c:var(--hot)"><u style="width:70%"></u><u></u><u style="width:46%"></u></div></div><div class="zone"><div class="mini" style="--c:var(--hot)"><u style="width:70%"></u><u></u><u style="width:46%"></u></div></div><div class="zone"><div class="mini" style="--c:var(--mint)"><u style="width:70%"></u><u></u><u style="width:46%"></u></div></div><div class="zone"><div class="mini" style="--c:var(--mint)"><u style="width:70%"></u><u></u><u style="width:46%"></u></div></div></div></div>
+<ol class="steps"><li><h3>Lesson data</h3><p>Texts, vocabulary and tasks go into one JSON file.</p></li><li><h3>Card template</h3><p>One HTML and CSS template keeps every card consistent.</p></li><li><h3>Python script</h3><p>It fills the template and renders the cards.</p></li><li><h3>Miro API</h3><p>A second script places the cards on the board in the right zones.</p></li></ol><div class="act"><button type="button" class="btn main" id="run">Run the pipeline</button></div></div></section>
+</div>
+<section id="try"><div class="in try"><div><h2>A vocabulary trainer</h2><p>This is one of mine, and it works. You start by recognising a phrase, then fill a gap with it, then build it from words. By the end you type it from memory.</p><p class="cap">Demo set for Russian-speaking learners. The full version syncs weak words through a Google Apps Script backend.</p></div><div class="frame glass"><iframe src="trainer.html" title="Vocabulary trainer demo"></iframe></div></div></section>
+<section><div class="in two" style="align-items:start"><div><h2>Smaller tools</h2><p>I build with AI coding assistants. Working out what a tool should do is my job, and so is testing it.</p></div><dl class="list"><div><dt>IELTS lessons</dt><dd>Interactive lessons for my private students. I see their first answers in a separate teacher view.</dd></div><div><dt>Speaking exams</dt><dd>An offline web app with timers, audio recording and score sheets for the examiners.</dd></div><div><dt>Cover planning</dt><dd>A spreadsheet tool that suggests a substitute teacher by set rules, including lunch breaks and workload.</dd></div><div><dt>News digest</dt><dd>A Telegram bot that picks AI and education news. Links come only from the source feeds.</dd></div><div><dt>Paper tests</dt><dd>I ran the IBT, a benchmark test, on paper answer sheets. AI scanned them and helped with the analysis. People checked the results.</dd></div><div><dt>Test marking</dt><dd>A web page that marks closed questions by a key and leaves open answers to the teacher. It can replace learners’ names with codes on import.</dd></div><div><dt>AI workbench</dt><dd>A Mac prototype where one AI assistant writes a draft and another reviews it.</dd></div></dl></div></section>
 </main>
+<footer><div class="in"><a class="mail" href="mailto:anton.rymarev@gmail.com">anton.rymarev@gmail.com</a><p><a href="https://www.linkedin.com/in/anton-rymarev-72a8a818">LinkedIn profile</a></p></div></footer>
 <script>
+(function(){
+"use strict";
+var D=document,R=D.documentElement,$=function(s,r){return (r||D).querySelector(s)},$$=function(s,r){return [].slice.call((r||D).querySelectorAll(s))};
+var calm=matchMedia("(prefers-reduced-motion: reduce)").matches,paused=calm;
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function onView(el,fn,t){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:t||.35});o.observe(el)}
+function wait(ms){return new Promise(function(r){setTimeout(r,paused?0:ms)})}
+
+/* theme and motion buttons */
+function dark(){return R.dataset.theme?R.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+$("#theme").onclick=function(){R.dataset.theme=dark()?"light":"dark";store("theme",R.dataset.theme);sea.draw();crowd.draw()};
+var mb=$("#motion");
+function motionIcon(){mb.innerHTML='<svg viewBox="0 0 24 24">'+(paused?'<path d="M8 5l11 7-11 7z" fill="currentColor"/>':'<path d="M9 5v14M15 5v14"/>')+'</svg>';mb.setAttribute("aria-label",paused?"Play motion":"Pause motion")}
+mb.onclick=function(){paused=!paused;motionIcon();if(!paused){sea.go();words.go()}};motionIcon();
+
+/* nav lens */
+var links=$$(".bar a"),lens=$(".lens"),cur=null;
+function setLens(a){cur=a;if(!a){lens.style.width=0;lens.style.opacity=0;return}lens.style.opacity=1;lens.style.width=a.offsetWidth+"px";lens.style.transform="translateX("+a.offsetLeft+"px)";links.forEach(function(l){l===a?l.setAttribute("aria-current","true"):l.removeAttribute("aria-current")})}
+function spy(){var a=null;links.forEach(function(l){if($(l.hash).getBoundingClientRect().top<innerHeight*.45)a=l});if(a!==cur)setLens(a)}
+addEventListener("scroll",spy,{passive:true});addEventListener("resize",function(){setLens(cur)});spy();
+if(D.fonts)D.fonts.ready.then(function(){setLens(cur)});
+
+/* light that follows the pointer over glass */
+$$(".well").forEach(function(w){w.addEventListener("pointermove",function(e){var b=w.getBoundingClientRect();w.style.setProperty("--mx",e.clientX-b.left+"px");w.style.setProperty("--my",e.clientY-b.top+"px")})});
+
+/* flowing colour behind the hero */
+var sea=(function(){
+  var c=$(".hero canvas"),g=c.getContext("webgl",{antialias:false,powerPreference:"low-power"}),seen=true,on=false,t0=0,clock=0,last=0,m=[.7,.6],mt=[.7,.6];
+  if(!g){c.remove();return{draw:function(){},go:function(){}}}
+  var fs="precision highp float;uniform vec2 r,m;uniform float t,k;"+
+  "float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}"+
+  "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}"+
+  "float f(vec2 p){return n(p)*.62+n(p*2.03+7.)*.38;}"+
+  "void main(){vec2 u=gl_FragCoord.xy/r,p=u*vec2(r.x/r.y,1.)*1.25;vec2 w=vec2(u-m)*vec2(r.x/r.y,1.);float d=exp(-dot(w,w)*5.);p+=w*d*.55;"+
+  "vec2 q=vec2(f(p+t*.11),f(p+vec2(5.2,1.3)-t*.09));float v=f(p+2.3*q+t*.05),e=f(p*1.3-1.7*q.yx+3.);"+
+  "vec3 A=mix(vec3(.36,.74,.94),vec3(.03,.17,.31),k),B=mix(vec3(.93,.975,1.),vec3(.03,.07,.13),k),C=mix(vec3(1.,.72,.48),vec3(.5,.2,.05),k),E=mix(vec3(.55,.9,.85),vec3(.02,.27,.27),k);"+
+  "vec3 o=mix(A,B,smoothstep(.3,.68,v));o=mix(o,C,smoothstep(.5,.78,e+.22*(u.x-.45)-.1*u.y+d*.1));o=mix(o,E,smoothstep(.56,.8,q.y)*.6);"+
+  "float s=smoothstep(.035,.0,abs(v-.5));o+=s*mix(.12,.05,k);o+=(h(gl_FragCoord.xy)-.5)*.015;gl_FragColor=vec4(o,1.);}";
+  function sh(ty,s){var x=g.createShader(ty);g.shaderSource(x,s);g.compileShader(x);return x}
+  var p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));g.attachShader(p,sh(g.FRAGMENT_SHADER,fs));g.linkProgram(p);
+  if(!g.getProgramParameter(p,g.LINK_STATUS)){c.remove();return{draw:function(){},go:function(){}}}
+  g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,"a");g.vertexAttribPointer(g.getAttribLocation(p,"a"),2,g.FLOAT,false,0,0);
+  var U={};["r","m","t","k"].forEach(function(x){U[x]=g.getUniformLocation(p,x)});
+  function size(){var s=Math.min(.5,620/c.clientWidth);c.width=Math.max(2,c.clientWidth*s);c.height=Math.max(2,c.clientHeight*s);g.viewport(0,0,c.width,c.height);draw()}
+  function draw(){g.uniform2f(U.r,c.width,c.height);g.uniform2f(U.m,m[0],m[1]);g.uniform1f(U.t,clock+4);g.uniform1f(U.k,dark()?1:0);g.drawArrays(g.TRIANGLES,0,3)}
+  function loop(now){if(paused||!seen||D.hidden){on=false;return}requestAnimationFrame(loop);if(now-last<30)return;clock+=Math.min(.06,(now-last)/1000)*1.5;last=now;m[0]+=(mt[0]-m[0])*.06;m[1]+=(mt[1]-m[1])*.06;draw()}
+  function go(){if(!on&&!paused&&seen){on=true;last=performance.now();requestAnimationFrame(loop)}}
+  $(".hero").addEventListener("pointermove",function(e){var b=c.getBoundingClientRect();mt=[(e.clientX-b.left)/b.width,1-(e.clientY-b.top)/b.height]});
+  new IntersectionObserver(function(e){seen=e[0].isIntersecting;go()}).observe(c);D.addEventListener("visibilitychange",go);new ResizeObserver(size).observe(c);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+  return{draw:draw,go:go}
+})();
+
+/* hero sentence built from word tiles on springs */
+var words=(function(){
+  var box=$(".say"),T=$$(".tile",box).map(function(el,i){return{el:el,i:i,x:0,y:0,a:0,vx:0,vy:0,va:0,hold:0}}),on=false,ptr=null,drag=null,last=0;
+  function put(t){t.el.style.transform=(t.x||t.y||t.a)?"translate("+t.x.toFixed(1)+"px,"+t.y.toFixed(1)+"px) rotate("+t.a.toFixed(2)+"deg)":""}
+  function home(){T.forEach(function(t){t.hx=t.el.offsetLeft+t.el.offsetWidth/2;t.hy=t.el.offsetTop+t.el.offsetHeight/2})}
+  function scatter(){home();var W=innerWidth,H=Math.min(innerHeight,820),b=box.getBoundingClientRect(),now=performance.now();
+    T.forEach(function(t){var o=box.offsetParent.getBoundingClientRect(),tx=W*(.08+.84*Math.random()),ty=H*(.14+.74*Math.random());t.x=tx-(o.left+t.hx);t.y=ty-(o.top+t.hy);t.a=(Math.random()-.5)*70;t.vx=t.vy=t.va=0;t.hold=now+500+t.i*75;put(t)});go()}
+  function loop(now){var dt=Math.min(.032,(now-last)/1000)||.016,busy=!!drag;last=now;
+    T.forEach(function(t){if(t===drag)return;if(now<t.hold){busy=true;return}
+      var gx=0,gy=0;if(ptr&&!drag){var dx=t.hx-ptr[0],dy=t.hy-ptr[1],d=Math.hypot(dx,dy)||1;if(d<150){var f=(1-d/150)*16;gx=dx/d*f;gy=dy/d*f;}}
+      var K=120,C=13;t.vx+=((gx-t.x)*K-t.vx*C)*dt;t.vy+=((gy-t.y)*K-t.vy*C)*dt;t.va+=((gx*.16-t.a)*K-t.va*C)*dt;t.x+=t.vx*dt;t.y+=t.vy*dt;t.a+=t.va*dt;
+      if(Math.abs(gx-t.x)+Math.abs(gy-t.y)+Math.abs(t.vx)+Math.abs(t.vy)+Math.abs(t.va)>.35)busy=true;else{t.x=gx;t.y=gy;t.a=gx*.16;t.vx=t.vy=t.va=0}put(t)});
+    if(busy)requestAnimationFrame(loop);else on=false}
+  function go(){if(!on){on=true;last=performance.now();requestAnimationFrame(loop)}}
+  function at(e){var o=box.offsetParent.getBoundingClientRect();return[e.clientX-o.left,e.clientY-o.top]}
+  $(".hero").addEventListener("pointermove",function(e){if(e.pointerType==="touch"||paused||drag)return;ptr=at(e);go()});
+  $(".hero").addEventListener("pointerleave",function(){ptr=null;go()});
+  T.forEach(function(t){var s;t.el.addEventListener("pointerdown",function(e){if(e.button)return;drag=t;s=[e.clientX-t.x,e.clientY-t.y];t.lx=e.clientX;t.el.classList.add("on");t.el.setPointerCapture(e.pointerId);go()});
+    t.el.addEventListener("pointermove",function(e){if(drag!==t)return;var dx=e.clientX-t.lx;t.lx=e.clientX;t.x=e.clientX-s[0];t.y=e.clientY-s[1];t.vx=dx*30;t.a+=(Math.max(-18,Math.min(18,dx*2))-t.a)*.2;put(t)});
+    ["pointerup","pointercancel"].forEach(function(n){t.el.addEventListener(n,function(){if(drag===t){drag=null;t.el.classList.remove("on");go()}})})});
+  addEventListener("resize",home);
+  $("#mix").onclick=scatter;
+  (D.fonts?Promise.race([D.fonts.ready,new Promise(function(r){setTimeout(r,900)})]):Promise.resolve()).then(function(){home();if(!calm&&scrollY<200)scatter()});
+  return{go:go}
+})();
+
+/* Folio */
+(function(){
+  var a=$$("#folio .arc"),clock=$("#clock"),B=$$("#folio .seg .btn"),h=4.5;
+  function ring(i,v){a[i].style.strokeDashoffset=100-v}
+  onView($("#folio"),function(){ring(0,62.5);setTimeout(function(){ring(1,h*10)},150);setTimeout(function(){ring(2,80)},300)});
+  B.forEach(function(b){b.onclick=function(){var m=+b.dataset.m,from=h>=10?0:h,to=Math.min(10,from+m/60),T=paused?1:900+m*22,s=performance.now();B.forEach(function(x){x.disabled=true});
+    a[1].style.transitionDuration="90ms";
+    (function f(n){var k=Math.min(1,(n-s)/T),left=Math.round(m*60*(1-k));clock.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");h=from+(to-from)*k;ring(1,h*10);$("#hrs").textContent=h.toFixed(1)+" of 10";
+      if(k<1)requestAnimationFrame(f);else{h=to;a[1].style.transitionDuration="";B.forEach(function(x){x.disabled=false});b.focus({preventScroll:true})}})(s)}});
+})();
+
+/* Datum */
+(function(){
+  var w=$("#datum"),sw=$(".sw",w),say=$(".net p",w),q=new Set(),on=true;
+  function name(b){b.textContent=b.dataset.d;b.setAttribute("aria-label","Lesson on day "+b.dataset.d+", "+(b.classList.contains("paid")?"paid":"payment due soon")+(b.classList.contains("wait")?", waiting to be sent":""))}
+  function ch(n){return n+(n===1?" change":" changes")}
+  $$(".cal button",w).forEach(function(b){name(b);b.onclick=function(){b.classList.toggle("paid");b.classList.toggle("due");
+    if(on)say.textContent="Online. Day "+b.dataset.d+" was saved at once.";
+    else{q.has(b)?q.delete(b):q.add(b);b.classList.toggle("wait",q.has(b));say.textContent=q.size?"Offline. "+ch(q.size)+" waiting.":"Offline. Nothing is waiting."}name(b)}});
+  sw.onclick=function(){on=!on;sw.setAttribute("aria-checked",on);if(!on){say.textContent="Offline. Change a few lessons.";return}
+    var n=q.size,i=0;q.forEach(function(b){setTimeout(function(){b.classList.remove("wait");name(b);if(!paused)b.animate([{transform:"scale(1)"},{transform:"scale(1.28)"},{transform:"scale(1)"}],{duration:420,easing:"ease-out"})},paused?0:160*i++)});q.clear();say.textContent=n?"Online. "+ch(n)+" sent once.":"Online. Nothing was waiting."};
+})();
+
+/* observation record */
+(function(){
+  var w=$("#obs"),b=$("#obsb"),say=$(".act p",w),S=$$(".set",w),state=0;
+  function paint(){S.forEach(function(s){s.textContent=state?s.dataset.v:"";s.classList.toggle("ok",!!(state&&s.dataset.v));s.disabled=!state;s.setAttribute("aria-label",s.dataset.n+", agreed rating: "+(state&&s.dataset.v||"not set"))});
+    var full=S.every(function(s){return s.dataset.v});if(state===1)b.disabled=!full;return full}
+  S.forEach(function(s){s.onclick=function(){s.dataset.v=s.dataset.v?(+s.dataset.v%4)+1:3;var was=state===2;if(was){state=1;w.classList.remove("signed");b.textContent="Sign the record"}var full=paint();
+    say.textContent=was?"The record changed, so both signatures were removed.":full?"All ratings are agreed. The record is ready to sign.":"One rating is still open."}});
+  b.onclick=function(){if(state===0){state=1;w.classList.remove("hid");b.textContent="Sign the record";say.textContent="One rating differs. Tap the empty box to agree on it."}
+    else if(state===1){state=2;w.classList.add("signed");b.textContent="Start again";say.textContent="Both have signed. Now change any agreed rating."}
+    else{state=0;w.classList.remove("signed");w.classList.add("hid");S[2].dataset.v="";[4,3,"",3].forEach(function(v,i){S[i].dataset.v=v});b.textContent="Send both sets of notes";say.textContent="The observers cannot see each other’s ratings yet."}
+    paint();if(state!==1)b.disabled=false};
+  paint();
+})();
+
+/* pipeline */
+(function(){
+  var M=$("#miro"),L=$$(".code span",M),card=$(".card",M),board=$(".board",M),mini=$$(".mini",M),st=$$(".steps li",M),b=$("#run"),busy=false;
+  function lit(i){st.forEach(function(s,j){s.classList.toggle("lit",j<=i)})}
+  async function run(){if(busy)return;busy=true;b.disabled=true;board.classList.add("wait");card.classList.add("empty");lit(0);await wait(450);
+    for(var i=1;i<5;i++){L[i].classList.add("lit");await wait(230)}
+    lit(1);await wait(300);card.classList.remove("empty");lit(2);await wait(650);L.forEach(function(l){l.classList.remove("lit")});lit(3);
+    board.classList.remove("wait");var c=card.getBoundingClientRect(),all=paused||!card.animate?[]:mini.map(function(m,j){var r=m.getBoundingClientRect();return m.animate([{transform:"translate("+(c.left+c.width/2-r.left-r.width/2)+"px,"+(c.top+c.height/2-r.top-r.height/2)+"px) scale("+c.width/r.width+") rotate(-6deg)",opacity:0},{opacity:1,offset:.2},{transform:"none",opacity:1}],{duration:850,delay:j*150,easing:"cubic-bezier(.3,1.15,.4,1)",fill:"backwards"}).finished});
+    await Promise.all(all);busy=false;b.disabled=false;b.textContent="Run it again"}
+  b.onclick=run;if(!calm)onView($(".pipe",M),run,.45);else lit(3);
+})();
+
+/* course */
+(function(){
+  var t=$("#track"),S=$$(".st",t),mine=false;
+  function set(n){t.style.setProperty("--n",n===4?5:n);S.forEach(function(s,i){s.classList.toggle("done",i<n);s.classList.toggle("now",i===n);i===n?s.setAttribute("aria-current","step"):s.removeAttribute("aria-current")})}
+  S.forEach(function(s,i){s.onclick=function(){mine=true;set(i)}});set(0);
+  onView(t,async function(){for(var i=1;i<5&&!mine;i++){await wait(1100);if(!mine)set(i)}},.3);
+})();
+
+/* 834 dots */
+var crowd=(function(){
+  var c=$("#dots"),x=c.getContext("2d"),N=834,P=[],W=0,H=0,r=3,on=false,ptr=null,born=0,num=$("#num");
+  for(var i=0;i<N;i++)P.push({x:0,y:0,vx:0,vy:0,d:0});
+  function lay(){var w=c.clientWidth,h=c.clientHeight,q=Math.min(2,devicePixelRatio||1);if(!w)return;W=w;H=h;c.width=w*q;c.height=h*q;x.setTransform(q,0,0,q,0,0);
+    var cols=Math.ceil(Math.sqrt(N*w/h)),rows=Math.ceil(N/cols),gx=w/cols,gy=h/rows;r=Math.min(gx,gy)*.33;
+    P.forEach(function(p,i){p.hx=(i%cols+.5)*gx;p.hy=(Math.floor(i/cols)+.5)*gy;if(born){p.x=p.hx;p.y=p.hy}});draw()}
+  function draw(){if(!W)return;x.clearRect(0,0,W,H);if(!born)return;var k=dark(),C=k?["#4fb3e8","#ff9a4d"]:["#1f8fd0","#e06a12"];
+    P.forEach(function(p){var s=Math.min(1,Math.hypot(p.x-p.hx,p.y-p.hy)/26);x.fillStyle=s>.3?C[1]:C[0];x.beginPath();x.arc(p.x,p.y,r*(1+s*.35),0,7);x.fill()})}
+  function loop(now){var busy=false,age=now-born;P.forEach(function(p,i){if(age<p.d){busy=true;return}var fx=(p.hx-p.x)*.05,fy=(p.hy-p.y)*.05;if(ptr){var dx=p.x-ptr[0],dy=p.y-ptr[1],d=Math.hypot(dx,dy);if(d<74&&d>0){var f=(1-d/74)*2.6;fx+=dx/d*f;fy+=dy/d*f}}
+      p.vx=(p.vx+fx)*.82;p.vy=(p.vy+fy)*.82;p.x+=p.vx;p.y+=p.vy;if(Math.abs(p.vx)+Math.abs(p.vy)>.03)busy=true});draw();if(busy)requestAnimationFrame(loop);else on=false}
+  function go(){if(!on&&born){on=true;requestAnimationFrame(loop)}}
+  c.addEventListener("pointermove",function(e){if(paused)return;var b=c.getBoundingClientRect();ptr=[e.clientX-b.left,e.clientY-b.top];go()});
+  ["pointerleave","pointerup","pointercancel"].forEach(function(n){c.addEventListener(n,function(){ptr=null;go()})});
+  new ResizeObserver(lay).observe(c);
+  onView(c,function(){born=performance.now();if(paused){lay();return}P.forEach(function(p,i){p.x=p.hx+(Math.random()-.5)*W*.5;p.y=-20-Math.random()*H*.5;p.d=i*1.1+Math.random()*250});go();
+    var s=performance.now();(function f(n){var k=Math.min(1,Math.max(0,(n-s)/1500));num.textContent=Math.round(834*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(s)},.25);
+  return{draw:draw}
+})();
+
+/* prompt */
+(function(){
+  var C=$$(".chips .btn"),none=$(".sheet .none"),cp=$("#copy");
+  C.forEach(function(b,i){b.onclick=function(){var v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",v);var p=$("#p"+i);p.classList.toggle("in1",v);p.setAttribute("aria-hidden",!v);var any=C.some(function(c){return c.getAttribute("aria-pressed")==="true"});none.hidden=any;cp.disabled=!any}});
+  cp.onclick=function(){var t=$$(".part.in1 p").map(function(p){return p.textContent}).join("\n");function done(ok){cp.textContent=ok?"Copied":"Select the text to copy it";setTimeout(function(){cp.textContent="Copy the prompt"},1800)}
+    navigator.clipboard?navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)}):done(false)};
+})();
+})();
+
 // Fit the trainer frame to its content so it needs no scrollbar of its own.
 (function(){
   var f=document.querySelector("iframe"),width=0,tallest=0;
