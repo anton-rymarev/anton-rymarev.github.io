@@ -1,12 +1,16 @@
 # Anton Rymarev: portfolio
 
-A one-page portfolio of learning tools and staff training. The vocabulary trainer at the top works, so you can try a round.
+My one-page portfolio: **[anton-rymarev.github.io](https://anton-rymarev.github.io)**
+
+![The first screen: the words "I train staff to use AI at work, and I build learning tools myself" above the Abu Dhabi skyline](preview.png)
+
+It shows the staff training I run and the learning tools I build. Most sections have a small demo that works in the browser.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The portfolio page, with its CSS inside |
+| `index.html` | The portfolio page, with its CSS and JavaScript inside |
 | `trainer.html` | The vocabulary trainer, shown in a frame on the page |
 | `preview.png` | The picture that appears when someone shares the link |
 
