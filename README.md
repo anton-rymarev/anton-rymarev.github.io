@@ -14,6 +14,7 @@ It shows the staff training I run and the learning tools I build. Most sections 
 | `teaching/index.html` | A page about teaching and teacher training |
 | `trainer.html` | The vocabulary trainer, shown in a frame on the page |
 | `fonts/` | Outfit and Inter, two open fonts, with their licences |
+| `me.jpg`, `folio.jpg`, `datum.jpg` | My photo and two app windows with sample data |
 | `preview.png` | The picture that appears when someone shares the link |
 
 ## Run it on your computer
