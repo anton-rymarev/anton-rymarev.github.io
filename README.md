@@ -11,7 +11,9 @@ It shows the staff training I run and the learning tools I build. Most sections 
 | File | What it is |
 | --- | --- |
 | `index.html` | The portfolio page, with its CSS and JavaScript inside |
+| `teaching/index.html` | A page about teaching and teacher training |
 | `trainer.html` | The vocabulary trainer, shown in a frame on the page |
+| `fonts/` | Outfit and Inter, two open fonts, with their licences |
 | `preview.png` | The picture that appears when someone shares the link |
 
 ## Run it on your computer
